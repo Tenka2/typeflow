@@ -30,6 +30,9 @@ classifiers = [
 [project.scripts]
 typeflow = "typeflow.cli:main"
 
+[project.optional-dependencies]
+build = ["pyinstaller>=6.11"]
+
 [tool.setuptools]
 packages = ["typeflow"]
 

@@ -1,5 +1,7 @@
 # TypeFlow
 
+[![Build desktop apps](https://github.com/Tenka2/typeflow/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/Tenka2/typeflow/actions/workflows/build.yml)
+
 **A calm, dark typing trainer for English.** Type the grey wall of text: every
 correct letter turns yellow, and a mistake flashes red for one second.
 
@@ -13,6 +15,27 @@ of grey text, live metrics, and no clutter — just start typing.
 After the final character, a short summary appears:
 
 ![Run summary](docs/screenshot-result.png)
+
+## Download
+
+Prebuilt versions are published on the
+[Releases page](https://github.com/Tenka2/typeflow/releases/latest). The same
+codebase is built natively for each system, so no Python installation is needed.
+
+**Windows (x64)** — download `TypeFlow-windows-x64.zip`, extract it, and run
+`TypeFlow.exe`. The binary is unsigned, so Windows SmartScreen may ask for
+confirmation: choose **More info** → **Run anyway**.
+
+**Linux (x86_64)** — download `TypeFlow-linux-x86_64.tar.gz`, extract it, and run:
+
+```bash
+chmod +x TypeFlow
+./TypeFlow
+```
+
+The Linux build targets Ubuntu 22.04-compatible distributions and needs a
+desktop session with the standard X11 libraries. Wayland sessions work through
+XWayland.
 
 ## Features
 
@@ -70,6 +93,25 @@ python3 -m pip install -e .
 typeflow
 ```
 
+## Building a native version
+
+The repository keeps one shared codebase. The Windows and Linux packages are
+build artifacts, not separate source trees, so there is no duplicated logic to
+maintain. Build on the target operating system (PyInstaller cannot cross-compile):
+
+```bash
+python3 -m pip install pyinstaller
+python3 packaging/build_release.py
+```
+
+This creates `release/TypeFlow-windows-x64.zip` on Windows or
+`release/TypeFlow-linux-x86_64.tar.gz` on Linux. Each archive contains the
+standalone executable, a short README, and the license.
+
+GitHub Actions runs the same build on `windows-latest` and `ubuntu-22.04` for
+every push to `main`. Pushing a tag such as `v0.1.0` also publishes both
+archives as a GitHub release.
+
 ## Controls
 
 | Key | Action |
@@ -109,6 +151,11 @@ typeflow/
 │   ├── texts.py      # English practice texts
 │   ├── theme.py      # colours and fonts
 │   └── __main__.py   # entry point: python -m typeflow
+├── packaging/
+│   ├── typeflow.spec        # PyInstaller recipe
+│   └── build_release.py     # build and package a native archive
+├── assets/                  # application icon
+├── .github/workflows/       # Windows/Linux build pipeline
 ├── tests/
 ├── docs/
 └── pyproject.toml
@@ -120,7 +167,8 @@ typeflow/
 - Modes with numbers and more complex punctuation.
 - Pause the timer when the window loses focus.
 - Save run history.
-- Package a single `.exe` / `.app` for users without Python.
+- AppImage and `.deb` packages for Linux.
+- Code signing for the Windows executable.
 
 ## License
 
