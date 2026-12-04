@@ -409,18 +409,17 @@ class TypeFlowApp:
         shortcut = _layout_switch_hint()
         if self._layout_is_english is False:
             self._warn_message = (
-                f"Your keyboard layout is not English  ·  switch with {shortcut}"
-                "  ·  Перемкніть на англійську"
+                "Your keyboard layout is not English  ·  "
+                f"switch with {shortcut}"
             )
         else:
             self._warn_message = (
-                f"Use the English keyboard layout  ·  switch with {shortcut}"
-                "  ·  Перемкніть на англійську, щоб почати"
+                "Use the English keyboard layout  ·  "
+                f"switch with {shortcut}"
             )
         self._ok_message = f"English only  ·  {shortcut} changes the layout"
         self._error_message = (
-            "Wrong keyboard layout  ·  switch to English with "
-            f"{shortcut}  ·  Перемкніть на англійську"
+            f"Wrong keyboard layout  ·  switch to English with {shortcut}"
         )
         self._set_status("warn", self._warn_message)
 

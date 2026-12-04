@@ -3,37 +3,37 @@
 **A calm, dark typing trainer for English.** Type the grey wall of text: every
 correct letter turns yellow, and a mistake flashes red for one second.
 
-TypeFlow — мінімалістичний тренажер швидкого друку англійською. Темне вікно,
-сіра стіна тексту, живі метрики і жодних зайвих кнопок: просто починайте друкувати.
+TypeFlow is a minimalist trainer for faster English typing: a dark window, a wall
+of grey text, live metrics, and no clutter — just start typing.
 
 ![TypeFlow](docs/screenshot.png)
 
-*Усе, що вже надруковано правильно, стає жовтим; метрики оновлюються наживо.*
+*Every correctly typed letter turns yellow; the metrics update live.*
 
-Після останнього символу з'являється короткий підсумок:
+After the final character, a short summary appears:
 
-![Результат забігу](docs/screenshot-result.png)
+![Run summary](docs/screenshot-result.png)
 
-## Можливості
+## Features
 
-- Темний мінімалістичний інтерфейс без відволікань.
-- Кожна правильна літера стає жовтою, помилка — червона на одну секунду.
-- Помилка не просуває курсор: літеру треба виправити, щоб рухатися далі.
-- Живі метрики: таймер, WPM, точність, кількість помилок і смуга прогресу.
-- Попередження про розкладку клавіатури англійською **та українською**.
-  Застосунок намагається визначити розкладку на Windows, macOS і Linux, а
-  кириличні натискання не псують статистику — він просто нагадує перемкнутися.
-- 10 англійських текстів, випадковий вибір або конкретний текст через CLI.
-- Клавіатурне керування: `Tab` — новий текст, `Esc` — почати заново,
-  `Backspace` — виправити, `Ctrl+Q` — вийти.
-- Працює офлайн. Єдина залежність — Tkinter зі стандартної бібліотеки Python.
-- Автоматичний підбір моноширинного шрифту (JetBrains Mono, Cascadia, Fira Code,
-  DejaVu Sans Mono тощо).
+- Dark, distraction-free minimalist interface.
+- Every correct letter turns yellow; a mistake flashes red for one second.
+- A mistake does not advance the cursor: correct it before moving on.
+- Live metrics: timer, WPM, accuracy, error count, and a progress bar.
+- English keyboard layout warning. The app tries to detect the active layout on
+  Windows, macOS, and Linux; non-Latin keystrokes do not hurt your stats — they
+  simply remind you to switch.
+- 10 English texts, chosen randomly or specified from the command line.
+- Keyboard controls: `Tab` for a new text, `Esc` to restart, `Backspace` to undo,
+  `Ctrl+Q` to quit.
+- Works offline. The only dependency is Tkinter from Python's standard library.
+- Automatic monospace font selection (JetBrains Mono, Cascadia, Fira Code,
+  DejaVu Sans Mono, and others).
 
-## Вимоги
+## Requirements
 
 - Python **3.10+**.
-- Tkinter (Tk). На Linux його часто треба встановити окремо:
+- Tkinter (Tk). On Linux it often has to be installed separately:
 
 ```bash
 # Arch Linux / Manjaro
@@ -46,81 +46,82 @@ sudo apt install python3-tk
 sudo dnf install python3-tkinter
 ```
 
-На Windows і macOS офіційні інсталятори Python з [python.org](https://www.python.org/downloads/)
-уже містять Tkinter.
+On Windows and macOS, the official Python installers from
+[python.org](https://www.python.org/downloads/) already include Tkinter.
 
-## Запуск
+## Getting started
 
 ```bash
 cd typeflow
 python3 -m typeflow
 ```
 
-Вибір конкретного тексту або перегляд списку:
+Practice a specific text or browse the list:
 
 ```bash
 python3 -m typeflow --list-texts
 python3 -m typeflow --text 3
 ```
 
-Можна встановити як консольну команду (необов'язково):
+You can also install it as a command-line program (optional):
 
 ```bash
 python3 -m pip install -e .
 typeflow
 ```
 
-## Керування
+## Controls
 
-| Клавіша | Дія |
+| Key | Action |
 | --- | --- |
-| будь-яка літера | почати забіг / продовжити друк |
-| `Backspace` | повернутися на одну літеру назад |
-| `Tab` | новий випадковий текст |
-| `Esc` | почати поточний текст заново |
-| `R` | після завершення — повторити той самий текст |
-| `Ctrl+Q` / `Cmd+Q` | закрити застосунок |
+| any letter | start the run / keep typing |
+| `Backspace` | move one character back |
+| `Tab` | load a new random text |
+| `Esc` | restart the current text |
+| `R` | after finishing — repeat the same text |
+| `Ctrl+Q` / `Cmd+Q` | close the app |
 
-Таймер стартує з першого натискання. WPM рахується за стандартною формулою
-`символи / 5 / хвилини`, точність — як частка правильних натискань серед усіх.
-Помилкові натискання не просувають курсор, тому текст завжди друкується точно.
+The timer starts on the first keystroke. WPM uses the standard formula
+`characters / 5 / minutes`; accuracy is the share of correct keystrokes among all
+keystrokes. Wrong keystrokes do not advance the cursor, so the text is always
+typed exactly.
 
-## Тести
+## Tests
 
 ```bash
 python3 -m unittest discover -s tests -v
 ```
 
-Логіка тренажера (`typeflow/engine.py`) відділена від Tkinter, тому більшість
-тестів працює без графічного середовища: правильний друк, помилки, таймер, WPM,
-точність, Backspace, завершення, перевірка текстів. Є також GUI-smoke-тест на
-Tkinter; без дисплея він автоматично пропускається.
+The typing logic (`typeflow/engine.py`) is separate from Tkinter, so most tests
+run without a graphical environment: correct typing, mistakes, timer, WPM,
+accuracy, Backspace, completion, and text validation. There is also a Tkinter
+GUI smoke test; it is skipped automatically when no display is available.
 
-## Структура
+## Project layout
 
 ```
 typeflow/
 ├── typeflow/
-│   ├── app.py        # вікно, віджети, обробка клавіш
-│   ├── cli.py        # аргументи командного рядка
-│   ├── engine.py     # чиста логіка сесії друку (без GUI)
-│   ├── layout.py     # визначення активної розкладки
-│   ├── texts.py      # англійські тексти
-│   ├── theme.py      # кольори та шрифти
-│   └── __main__.py   # запуск: python -m typeflow
+│   ├── app.py        # window, widgets, key handling
+│   ├── cli.py        # command-line arguments
+│   ├── engine.py     # pure typing-session logic (no GUI)
+│   ├── layout.py     # active keyboard layout detection
+│   ├── texts.py      # English practice texts
+│   ├── theme.py      # colours and fonts
+│   └── __main__.py   # entry point: python -m typeflow
 ├── tests/
 ├── docs/
 └── pyproject.toml
 ```
 
-## Ідеї на майбутнє
+## Roadmap
 
-- Власні тексти з файлу або буфера обміну.
-- Режими з цифрами та складнішою пунктуацією.
-- Пауза таймера, коли вікно втрачає фокус.
-- Збереження історії результатів.
-- Збірка в один `.exe` / `.app` для тих, у кого немає Python.
+- Custom texts from a file or the clipboard.
+- Modes with numbers and more complex punctuation.
+- Pause the timer when the window loses focus.
+- Save run history.
+- Package a single `.exe` / `.app` for users without Python.
 
-## Ліцензія
+## License
 
-MIT. Дивіться [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
