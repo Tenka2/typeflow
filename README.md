@@ -22,11 +22,14 @@ Prebuilt versions are published on the
 [Releases page](https://github.com/Tenka2/typeflow/releases/latest). The same
 codebase is built natively for each system, so no Python installation is needed.
 
-**Windows (x64)** — download `TypeFlow-windows-x64.zip`, extract it, and run
-`TypeFlow.exe`. The binary is unsigned, so Windows SmartScreen may ask for
-confirmation: choose **More info** → **Run anyway**.
+**Windows (x64)** — download
+[TypeFlow-windows-x64.zip](https://github.com/Tenka2/typeflow/releases/latest/download/TypeFlow-windows-x64.zip),
+extract it, and run `TypeFlow.exe`. The binary is unsigned, so Windows
+SmartScreen may ask for confirmation: choose **More info** → **Run anyway**.
 
-**Linux (x86_64)** — download `TypeFlow-linux-x86_64.tar.gz`, extract it, and run:
+**Linux (x86_64)** — download
+[TypeFlow-linux-x86_64.tar.gz](https://github.com/Tenka2/typeflow/releases/latest/download/TypeFlow-linux-x86_64.tar.gz),
+extract it, and run:
 
 ```bash
 chmod +x TypeFlow
